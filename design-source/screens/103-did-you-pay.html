@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><style data-dc-design-system-vars="">@layer{:root{--brand-lime:#5cf61f;--brand-green:#18b822;--brand-deep:#046a20;--night:#06200f;--forest:#064a1c;--action:#0b7a24;--action-press:#064a1c;--tint:#e2f6e5;--bone:#f3f6ef;--bg:#f4f8f5;--surface:#ffffff;--border:#dce6de;--text:#0f1f14;--text-muted:#526357;--owed:#0b7a24;--owed-bg:#e2f6e5;--owe:#b42318;--owe-bg:#fdecea;--pending:#855400;--pending-bg:#fff2d1;--settled:#526357;--settled-bg:#e6ece7;--info:#1d5fa8;--info-bg:#e8f1fb;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--touch-min:44px;--button-height:52px;--radius-input:10px;--radius-card:16px;--radius-sheet:24px;--radius-pill:99px;--font-sans:"Figtree", system-ui, sans-serif;--text-display:300 52px/60px var(--font-sans);--text-h1:700 32px/40px var(--font-sans);--text-h2:700 24px/32px var(--font-sans);--text-h3:600 18px/26px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-label:600 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);}}</style>
+
+
+<meta charset="utf-8">
+<title>Did you pay?</title>
+<script src="ASSET/d92688c887.javascript"></script>
+<style>/* SplitMate tokens and text styles, from the design system */
+:root{--brand-lime:#5CF61F;--brand-green:#18B822;--brand-deep:#046A20;--night:#06200F;--forest:#064A1C;--action:#0B7A24;--action-press:var(--forest);--tint:#E2F6E5;--bone:#F3F6EF;--bg:#F4F8F5;--surface:#FFFFFF;--border:#DCE6DE;--text:#0F1F14;--text-muted:#526357;--owed:var(--action);--owed-bg:var(--tint);--owe:#B42318;--owe-bg:#FDECEA;--pending:#855400;--pending-bg:#FFF2D1;--settled:var(--text-muted);--settled-bg:#E6ECE7;--info:#1D5FA8;--info-bg:#E8F1FB;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--touch-min:44px;--button-height:52px;--radius-input:10px;--radius-card:16px;--radius-sheet:24px;--radius-pill:99px;--font-sans:"Figtree",system-ui,sans-serif}
+.display{font-family:var(--font-sans);font-size:52px;line-height:1.1539;font-weight:300}
+.h1{font-family:var(--font-sans);font-size:32px;line-height:1.25;font-weight:700}
+.h2{font-family:var(--font-sans);font-size:24px;line-height:1.3334;font-weight:700}
+.h3{font-family:var(--font-sans);font-size:18px;line-height:1.4445;font-weight:600}
+.body{font-family:var(--font-sans);font-size:16px;line-height:1.5;font-weight:400}
+.label{font-family:var(--font-sans);font-size:14px;line-height:1.4286;font-weight:600}
+.caption{font-family:var(--font-sans);font-size:12px;line-height:1.3334;font-weight:500}
+a{color:var(--action)}@media (hover:hover){a:hover{color:var(--action-press)} }
+.num{font-variant-numeric:tabular-nums}
+.rupee{margin-right:-0.06em}
+button{cursor:pointer}button:disabled{cursor:not-allowed}
+/* Two-tone focus ring: the green shows on light surfaces, the white shows on dark ones and on photos */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--action);outline-offset:2px;box-shadow:0 0 0 6px var(--surface)!important}
+[role=dialog]:focus{outline:none}
+.phone h1,.phone h2{overflow-wrap:anywhere}
+/* Small phones and large text: the middle of a screen scrolls, the top bar and buttons stay put */
+@media (min-height:320px){.phone{max-width:100vw;max-height:100dvh} }
+.phone main{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-padding:var(--space-2);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.phone main>*,[role=dialog]>*{flex-shrink:0}
+[role=dialog]{max-height:calc(100% - 52px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+input::placeholder,textarea::placeholder{color:var(--text-muted);opacity:1}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+a:active,button:not(:disabled):active{opacity:.8}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("ASSET/a310474d27.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("ASSET/57fd1acf8d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="phone" sc-camel-on-click="{{ pass }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--text); font-family: var(--font-sans)">
+<div aria-hidden="true" inert="true" style="flex: 1; min-height: 0; display: flex; flex-direction: column"><header style="flex: none; box-sizing: border-box; min-height: 108px; padding: 52px var(--space-4) var(--space-2); display: flex; align-items: center; gap: var(--space-1)"><a href="GroupOwe.dc.html" aria-label="Back" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text); padding: 0; margin-left: -10px"><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m15 18-6-6 6-6"></path></svg></a>
+<div style="flex: 1; min-width: 0"><h1 class="h2" style="margin: 0">Pay {{ who }}</h1>
+<div class="caption" style="color: var(--text-muted)">{{ place }}</div>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; box-sizing: border-box; padding: var(--space-2) var(--space-4) 0; display: flex; flex-direction: column; gap: var(--space-4); "><div style="display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-6)"><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: center; width: 80px"><img src="ASSET/e8a23397a2.png" alt="" style="flex: none; display: block; box-sizing: border-box; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; "><span style="font-size: 14px; font-weight: 700">You</span></div>
+<span style="flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-muted)"><svg aria-hidden="true" width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: center; width: 80px"><img src="{{ face }}" alt="" style="flex: none; display: block; box-sizing: border-box; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; "><span style="font-size: 14px; font-weight: 700">{{ who }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1)"><label for="payamt" class="label" style="color: var(--text-muted)">How much are you paying?</label><div style="display: flex; align-items: center; justify-content: center; border-bottom: 2px solid var(--action); width: 220px"><span aria-hidden="true" class="rupee" style="font-size: 52px; line-height: 1.3847; font-weight: 300">₹</span><input id="payamt" class="num" inputmode="decimal" value="{{ amtNum }}" readonly="" style="box-sizing: border-box; width: 2.0000em; max-width: 100%; height: 1.3846em; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); font-family: var(--font-sans); font-size: 52px; font-weight: 300; letter-spacing: -0.02em"></div>
+</div>
+<div style="display: flex; align-items: center; gap: var(--space-2); justify-content: center"><button type="button" style="min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--text-muted); border-radius: var(--radius-pill); background: var(--surface); color: var(--action); font-family: var(--font-sans); font-size: 14px; font-weight: 700">All {{ allText }}</button>
+<button type="button" style="min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--text-muted); border-radius: var(--radius-pill); background: var(--surface); color: var(--action); font-family: var(--font-sans); font-size: 14px; font-weight: 700">Half {{ halfText }}</button>
+</div>
+<div style="flex: none; box-sizing: border-box; padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--bg); display: flex; align-items: center; gap: var(--space-3)"><div style="flex: 1; min-width: 0"><div style="font-size: 13px; line-height: 1.3847; color: var(--text-muted)">{{ who }}’s UPI ID</div>
+<div style="font-size: 16px; line-height: 1.5; font-weight: 700; overflow-wrap: anywhere">{{ upi }}</div>
+</div>
+<button type="button" style="flex: none; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--surface); color: var(--action); display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-sans); font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span>Copied</span></button>
+</div>
+</main>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" aria-modal="true" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-label="Did you pay {{ who }}" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><div style="display: flex; align-items: flex-start; gap: var(--space-2)"><h2 class="h2" style="margin: 0; flex: 1; min-width: 0">Did you pay {{ who }} {{ amtText }}?</h2><a data-close="" href="PayIsha.dc.html" aria-label="Close" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); color: var(--text); margin: -6px -10px -6px 0"><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a></div>
+<div style="display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-6)"><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: center; width: 80px"><img src="ASSET/e8a23397a2.png" alt="" style="flex: none; display: block; box-sizing: border-box; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; "><span style="font-size: 14px; font-weight: 700">You</span></div>
+<span style="flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-muted)"><svg aria-hidden="true" width="28" height="28" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div style="display: flex; flex-direction: column; gap: var(--space-2); align-items: center; width: 80px"><img src="{{ face }}" alt="" style="flex: none; display: block; box-sizing: border-box; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; "><span style="font-size: 14px; font-weight: 700">{{ who }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0; "><div style="min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--border); font-size: 14px"><span style="flex: 1; color: var(--text-muted)">Paid to</span><b class="num" style="color: var(--text)">{{ upi }}</b></div>
+<div style="min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--border); font-size: 14px"><span style="flex: 1; color: var(--text-muted)">For</span><b class="num" style="color: var(--text)">{{ place }}</b></div>
+<div style="min-height: 44px; display: flex; align-items: center;  font-size: 14px"><span style="flex: 1; color: var(--text-muted)">You still owe after this</span><b class="num" style="color: var(--text)">{{ left }}</b></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; ">SplitMate can’t see your UPI app, so we’ll ask {{ who }} to check it arrived.</p>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); "><a sc-camel-on-click="{{ save }}" href="PaymentSaved.dc.html" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--action); color: var(--surface); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Yes, I paid {{ amtText }}</span></a>
+<a href="RecordOwnPayment.dc.html" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--surface); color: var(--action); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>I paid a different amount</span></a>
+<a href="NotPaidYet.dc.html" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--action); border: 1.5px solid transparent; font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Not yet</span></a>
+</div>
+</section>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 44px; pointer-events: none"><dc-import name="StatusBar" tone="light" hint-size="390px,44px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  screen() { return {}; }
+  // Sheets: focus moves in, Escape closes, and focus goes back to what opened the sheet.
+  sheetRef = (el) => {
+    clearTimeout(this.handBack);
+    this.box = el;
+    if (el) {
+      if (!this.ready) return;
+      if (!this.opener) this.opener = document.activeElement;
+      el.focus({ preventScroll: true });
+    } else if (this.opener) {
+      this.handBack = setTimeout(() => {
+        const to = this.opener.isConnected && this.opener !== document.body ? this.opener : document.querySelector('[data-undo]');
+        this.opener = null;
+        if (to) to.focus();
+      }, 0);
+    }
+  };
+  sheetKey = (e) => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault(); e.stopPropagation();
+    const close = e.currentTarget.querySelector('[data-close]');
+    if (close) close.click();
+  };
+  componentDidMount() {
+    this.ready = true;
+    // A screen that opens with its sheet up takes focus too, but only while the prototype is playing.
+    let tries = 0;
+    const wait = setInterval(() => {
+      const playing = document.documentElement.hasAttribute('data-keeps-drags') && !document.body.hasAttribute('data-dc-editor-on');
+      if (this.box && playing) this.box.focus({ preventScroll: true });
+      if (!this.box || playing || ++tries > 20) clearInterval(wait);
+    }, 100);
+  }
+  drawn() {
+    const v = this.screen();
+    return { ...v, sheetRef: this.sheetRef, sheetKey: this.sheetKey };
+  }
+  // Links pass the prototype's memory on, so a change on one screen shows on the next. A fresh Play starts clean.
+  near() { try { return Date.now() - Number(sessionStorage.getItem('splitmate:go')) < 4000; } catch (e) { return false; } }
+  follows = this.near();
+  pass = (e) => {
+    if (!(e.target.closest && e.target.closest('a[href]'))) return;
+    try {
+      sessionStorage.setItem('splitmate:book', JSON.stringify(this.book()));
+      sessionStorage.setItem('splitmate:go', String(Date.now()));
+    } catch (x) {}
+  };
+  // What has been added, changed and paid. Every total on every screen is worked out from this.
+  book() {
+    if (this.kept) return this.kept;
+    let b = null;
+    if (this.follows) { try { b = JSON.parse(sessionStorage.getItem('splitmate:book')); } catch (e) {} }
+    if (!b) {
+      const four = (x) => ({ You: x, Nikhil: x, Meera: x, Farhan: x });
+      b = {
+        ex: [
+          { id: 'groceries', title: 'Groceries', cat: 'Food', amt: 2000, by: 'You', group: 'Flat', split: 'Equally', shares: four(500), date: [2026, 11, 22] },
+          { id: 'electricity', title: 'Electricity', cat: 'Utilities', amt: 1200, by: 'Meera', group: 'Flat', split: 'Equally', shares: four(300), date: [2026, 11, 18], fixed: true },
+          { id: 'cab', title: 'Airport cab', cat: 'Travel', amt: 1950, by: 'Isha', group: 'Goa', split: 'Equally', shares: { You: 650, Isha: 650, Kabir: 650 }, date: [2026, 11, 14], fixed: true },
+          { id: 'film', title: 'Film tickets', cat: 'Fun', amt: 1500, by: 'You', group: 'Movie', split: 'Equally', shares: { You: 300, Meera: 300, Rohan: 300, Tara: 300, Dev: 300 }, date: [2026, 10, 24], fixed: true },
+        ],
+        paid: ['Meera', 'Rohan', 'Tara', 'Dev'].map((p) => ({ from: p, to: 'You', amt: 300, group: 'Movie', how: 'UPI', old: true })),
+        says: 'open', open: 'groceries', log: [],
+      };
+      if (!this.follows && this.sample) this.sample(b);
+    }
+    this.kept = b;
+    return b;
+  }
+  tools() {
+    if (this.kit) return this.kit;
+    const b = this.book();
+    const groups = { Flat: { name: 'Flat 4B', who: ['You', 'Nikhil', 'Meera', 'Farhan'] }, Goa: { name: 'Goa trip', who: ['You', 'Isha', 'Kabir'] }, Movie: { name: 'Movie nights', who: ['You', 'Meera', 'Rohan', 'Tara', 'Dev'] } };
+    const face = {'You': '/_blob/e2f470efa3df96c75e990c0914a6a22f', 'Nikhil': '/_blob/e7f6d1899dff2e128e49286d46585425', 'Meera': '/_blob/9733d8859b5bc41075c9b98ff71ab373', 'Farhan': '/_blob/1df2b727b25201e1e88284e41796921a', 'Isha': '/_blob/ae6fc685815bf8f0a658a502917ee2f6', 'Kabir': '/_blob/9a1af3298973a34d2a262006f6500e56', 'Rohan': '/_blob/52cc093e6e5d18f4ecfe80e73f60bcb0', 'Tara': '/_blob/9ebc4428933922497b5bf2e6607d7a14', 'Dev': '/_blob/c4ed61236a9df466a6d82c9e87065fad'};
+    const icon = { Food: '🍛', Rent: '🏠', Utilities: '💡', Travel: '🚕', Fun: '🎬', Other: '🧾' };
+    // A group can add its own categories. A skipped category shows as Other.
+    const pic = (x) => { const c = (b.cats || []).find((q) => q.g === x.group && q.name === x.cat); return c ? c.mark : icon[x.cat] || icon.Other; };
+    const r2 = (x) => Math.round(x * 100) / 100;
+    const dig = (x) => Math.abs(r2(x)).toLocaleString('en-IN', { minimumFractionDigits: r2(x) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const inr = (x) => '₹' + dig(x), sign = (x) => (r2(x) > 0 ? '+' : r2(x) < 0 ? '−' : ''), sg = (x) => sign(x) + inr(x);
+    const ink = (x) => (r2(x) > 0 ? 'var(--owed)' : r2(x) < 0 ? 'var(--owe)' : 'var(--settled)');
+    const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+    const day = (d) => d[2] + '\u00a0' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d[1]];
+    const num = (x) => { const n = parseFloat(String(x).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : r2(n); };
+    const equal = (amt, who) => { const c = Math.round(amt * 100), n = who.length, low = Math.floor(c / n), o = {}; who.forEach((p, i) => { o[p] = (low + (i < c - low * n ? 1 : 0)) / 100; }); return o; };
+    const scale = (amt, w) => { const all = Object.values(w).reduce((a, x) => a + x, 0) || 1, ps = Object.keys(w), o = {}; let left = r2(amt); ps.forEach((p, i) => { o[p] = i < ps.length - 1 ? r2(amt * w[p] / all) : left; left = r2(left - o[p]); }); return o; };
+    const net = (g) => {
+      const n = {}; groups[g].who.forEach((p) => { n[p] = 0; });
+      b.ex.filter((x) => x.group === g).forEach((x) => { n[x.by] += x.amt; Object.keys(x.shares).forEach((p) => { n[p] -= x.shares[p]; }); });
+      b.paid.filter((x) => x.group === g).forEach((x) => { n[x.from] += x.amt; n[x.to] -= x.amt; });
+      Object.keys(n).forEach((p) => { n[p] = r2(n[p]); });
+      return n;
+    };
+    // Who pays whom, with as few payments as possible.
+    const pairs = (g) => {
+      const n = net(g), up = [], down = [], out = [];
+      groups[g].who.forEach((p) => { if (n[p] > 0) up.push({ p, x: n[p] }); if (n[p] < 0) down.push({ p, x: -n[p] }); });
+      let i = 0, j = 0;
+      while (i < down.length && j < up.length) {
+        const amt = r2(Math.min(down[i].x, up[j].x));
+        if (amt > 0) out.push({ from: down[i].p, to: up[j].p, amt, group: g });
+        down[i].x = r2(down[i].x - amt); up[j].x = r2(up[j].x - amt);
+        if (down[i].x <= 0) i++;
+        if (up[j].x <= 0) j++;
+      }
+      return out;
+    };
+    const owes = (p) => { const f = p && pairs(p.group).find((x) => x.from === p.from && x.to === p.to); return f ? f.amt : 0; };
+    const waits = (g) => b.paid.filter((x) => x.group === g && x.wait), wait = (g) => r2(waits(g).reduce((a, x) => a + x.amt, 0));
+    const stand = (g) => { const x = net(g).You, w = wait(g); return { x, w, word: x > 0 ? 'You are owed' : x < 0 ? 'You owe' : w ? 'Waiting' : 'Settled', ink: x === 0 && w ? 'var(--pending)' : ink(x) }; };
+    const pole = (x) => ({ sign: sign(x), num: dig(x), word: x > 0 ? 'You are owed' : x < 0 ? 'You owe' : 'All settled', ink: ink(x) });
+    const mine = (x) => r2((x.by === 'You' ? x.amt : 0) - (x.shares.You || 0));
+    const payer = (x) => (x.by === 'You' ? 'you' : x.by) + ' paid ' + inr(x.amt);
+    const own = (g) => b.ex.filter((x) => !x.fixed && (!g || x.group === g));
+    const row = (x, sub) => ({ id: x.id, icon: pic(x), title: x.title, sub, num: sg(mine(x)), ink: ink(mine(x)), line: '1px solid var(--border)', open: () => { b.open = x.id; } });
+    const lands = (g) => ({ toFlat: g === 'Flat', toGoa: g === 'Goa' && !(wait('Goa') > 0), toWait: g === 'Goa' && wait('Goa') > 0, toMovie: g === 'Movie' });
+    const mark = (g, fn) => { const was = net(g).You; fn(); b.last = { ...(b.last || {}), g, was, now: net(g).You }; };
+    const note = (g, who, title, sub, f, extra) => b.log.unshift({ g, face: face[who], title, sub, f, at: 'Just now', ...(extra || {}) });
+    const addDraft = () => {
+      const d = b.draft; if (!d) return;
+      if (d.first) { b.ex = b.ex.filter((x) => x.group !== 'Flat'); b.says = 'none'; b.first = true; }
+      const x = { id: 'x' + Date.now(), title: d.title, cat: d.cat || 'Other', amt: d.amt, by: d.by, group: d.group, split: d.split, shares: d.shares, date: d.date, fresh: true };
+      b.last = null; mark(d.group, () => { b.ex.unshift(x); }); b.last.id = x.id; b.open = x.id;
+      note(d.group, 'You', 'You added ' + x.title, inr(x.amt) + ' in ' + groups[d.group].name, 'exp');
+      b.draft = null; b.keepDraft = false;
+    };
+    const payOut = (amt, how, date) => {
+      const p = b.pay; b.last = null;
+      mark(p.group, () => { b.paid.unshift({ from: 'You', to: p.to, amt, how, date: date || [2026, 11, 22], group: p.group, wait: true }); });
+      Object.assign(b.last, { to: p.to, amt, how }); note(p.group, 'You', 'You paid ' + p.to + ' ' + inr(amt), 'Waiting for ' + p.to + ' to check it arrived', 'pay');
+      b.pay = { from: 'You', to: p.to, group: p.group };
+    };
+    this.kit = { b, groups, face, icon, pic, r2, dig, inr, sg, sign, ink, list, day, num, equal, scale, net, pairs, owes, waits, wait, stand, pole, mine, payer, own, row, lands, mark, note, addDraft, payOut };
+    return this.kit;
+  }
+  told(v) {
+    const t = this.tools(), b = t.b;
+    const p = b.pay && b.pay.from === 'You' ? b.pay : { from: 'You', to: 'Isha', group: 'Goa' }, owed = t.owes(p) || 650, amt = p.amt || owed, left = t.r2(owed - amt);
+    const them = { who: p.to, face: t.face[p.to], upi: p.to.toLowerCase() + '@examplebank', place: t.groups[p.group].name, amtText: t.inr(amt), owedText: t.inr(owed), allText: t.inr(owed), halfText: t.inr(owed / 2), left: t.inr(left), amtNum: t.dig(amt) };
+    return { ...them, save: () => { b.pay = p; t.payOut(amt, 'UPI'); } };
+  }
+  renderVals() { const v = this.drawn(); return { ...v, ...this.told(v), pass: this.pass }; }
+}
+</script>
+
+
+</body></html>

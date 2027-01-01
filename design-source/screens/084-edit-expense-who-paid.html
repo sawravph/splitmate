@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head><style data-dc-design-system-vars="">@layer{:root{--brand-lime:#5cf61f;--brand-green:#18b822;--brand-deep:#046a20;--night:#06200f;--forest:#064a1c;--action:#0b7a24;--action-press:#064a1c;--tint:#e2f6e5;--bone:#f3f6ef;--bg:#f4f8f5;--surface:#ffffff;--border:#dce6de;--text:#0f1f14;--text-muted:#526357;--owed:#0b7a24;--owed-bg:#e2f6e5;--owe:#b42318;--owe-bg:#fdecea;--pending:#855400;--pending-bg:#fff2d1;--settled:#526357;--settled-bg:#e6ece7;--info:#1d5fa8;--info-bg:#e8f1fb;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--touch-min:44px;--button-height:52px;--radius-input:10px;--radius-card:16px;--radius-sheet:24px;--radius-pill:99px;--font-sans:"Figtree", system-ui, sans-serif;--text-display:300 52px/60px var(--font-sans);--text-h1:700 32px/40px var(--font-sans);--text-h2:700 24px/32px var(--font-sans);--text-h3:600 18px/26px var(--font-sans);--text-body:400 16px/24px var(--font-sans);--text-label:600 14px/20px var(--font-sans);--text-caption:500 12px/16px var(--font-sans);}}</style>
+
+
+<meta charset="utf-8">
+<title>Edit expense, who paid</title>
+<script src="ASSET/d92688c887.javascript"></script>
+<style>/* SplitMate tokens and text styles, from the design system */
+:root{--brand-lime:#5CF61F;--brand-green:#18B822;--brand-deep:#046A20;--night:#06200F;--forest:#064A1C;--action:#0B7A24;--action-press:var(--forest);--tint:#E2F6E5;--bone:#F3F6EF;--bg:#F4F8F5;--surface:#FFFFFF;--border:#DCE6DE;--text:#0F1F14;--text-muted:#526357;--owed:var(--action);--owed-bg:var(--tint);--owe:#B42318;--owe-bg:#FDECEA;--pending:#855400;--pending-bg:#FFF2D1;--settled:var(--text-muted);--settled-bg:#E6ECE7;--info:#1D5FA8;--info-bg:#E8F1FB;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--touch-min:44px;--button-height:52px;--radius-input:10px;--radius-card:16px;--radius-sheet:24px;--radius-pill:99px;--font-sans:"Figtree",system-ui,sans-serif}
+.display{font-family:var(--font-sans);font-size:52px;line-height:1.1539;font-weight:300}
+.h1{font-family:var(--font-sans);font-size:32px;line-height:1.25;font-weight:700}
+.h2{font-family:var(--font-sans);font-size:24px;line-height:1.3334;font-weight:700}
+.h3{font-family:var(--font-sans);font-size:18px;line-height:1.4445;font-weight:600}
+.body{font-family:var(--font-sans);font-size:16px;line-height:1.5;font-weight:400}
+.label{font-family:var(--font-sans);font-size:14px;line-height:1.4286;font-weight:600}
+.caption{font-family:var(--font-sans);font-size:12px;line-height:1.3334;font-weight:500}
+a{color:var(--action)}@media (hover:hover){a:hover{color:var(--action-press)} }
+.num{font-variant-numeric:tabular-nums}
+.rupee{margin-right:-0.06em}
+button{cursor:pointer}button:disabled{cursor:not-allowed}
+/* Two-tone focus ring: the green shows on light surfaces, the white shows on dark ones and on photos */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--action);outline-offset:2px;box-shadow:0 0 0 6px var(--surface)!important}
+[role=dialog]:focus{outline:none}
+.phone h1,.phone h2{overflow-wrap:anywhere}
+/* Small phones and large text: the middle of a screen scrolls, the top bar and buttons stay put */
+@media (min-height:320px){.phone{max-width:100vw;max-height:100dvh} }
+.phone main{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-padding:var(--space-2);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.phone main>*,[role=dialog]>*{flex-shrink:0}
+[role=dialog]{max-height:calc(100% - 52px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+input::placeholder,textarea::placeholder{color:var(--text-muted);opacity:1}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+a:active,button:not(:disabled):active{opacity:.8}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("ASSET/a310474d27.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("ASSET/57fd1acf8d.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="phone" sc-camel-on-click="{{ pass }}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: var(--surface); color: var(--text); font-family: var(--font-sans)">
+<div inert="{{ behind }}" style="flex: 1; min-height: 0; display: flex; flex-direction: column"><header style="flex: none; box-sizing: border-box; min-height: 108px; padding: 52px var(--space-4) var(--space-2); display: flex; align-items: center; gap: var(--space-1)"><a href="ExpenseDetails.dc.html" aria-label="Close" style="width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text); padding: 0; margin-left: -10px"><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a>
+<div style="flex: 1; min-width: 0"><h1 class="h2" style="margin: 0">Edit expense</h1>
+<div class="caption" style="color: var(--text-muted)">{{ oldTitle }}</div>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; box-sizing: border-box; padding: 0 var(--space-4) 0; display: flex; flex-direction: column; gap: var(--space-3); "><div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-1) 0"><label for="amt" class="label" style="color: var(--text-muted)">Amount</label><input id="amt" class="num" inputmode="decimal" value="{{ amt }}" sc-camel-on-change="{{ setAmt }}" placeholder="₹0" aria-invalid="{{ badAmt }}" aria-describedby="{{ badNote }}" style="box-sizing: border-box; width: 4.6429em; max-width: 100%; height: 1.2857em; padding: 0; border: 0; border-bottom: 2px solid var(--action); border-radius: 0; background: none; color: var(--text); text-align: center; font-family: var(--font-sans); font-size: 56px; font-weight: 300; letter-spacing: -0.02em"></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)"><label for="f18" class="label">Title</label><div style="position: relative"><input id="f18" type="text" value="{{ title }}" sc-camel-on-change="{{ setTitle }}" placeholder="What was it for?" aria-invalid="{{ badTitle }}" aria-describedby="{{ badNote }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3); border:  1px solid var(--text-muted); border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)"><label for="kind" class="label">Category</label><button id="kind" type="button" aria-haspopup="dialog" aria-label="Category, {{ catName }}" sc-camel-on-click="{{ openKind }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3); border: 1px solid var(--text-muted); border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px; display: flex; align-items: center; gap: var(--space-2); text-align: left"><span aria-hidden="true" style="font-size: 20px; line-height: 1.25">{{ catMark }}</span><span style="flex: 1; min-width: 0">{{ catName }}</span><svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); "><div style="flex: 1"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><label for="f19" class="label">Date</label><button id="f19" type="button" aria-haspopup="dialog" sc-camel-on-click="{{ openCal }}" aria-label="Date, {{ dateText }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3); border: 1px solid var(--text-muted); border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px; display: flex; align-items: center; gap: var(--space-2); text-align: left"><span style="flex: 1; white-space: nowrap">{{ dateText }}</span><svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg></button>
+</div>
+</div>
+<div style="flex: 1"><div style="display: flex; flex-direction: column; gap: var(--space-1)"><label for="f20" class="label">Paid by</label><button id="f20" type="button" aria-haspopup="dialog" aria-label="Paid by, {{ payer }}" sc-camel-on-click="{{ openPay }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3); border: 1px solid var(--text-muted); border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px; display: flex; align-items: center; gap: var(--space-2); text-align: left"><span style="flex: 1; min-width: 0">{{ payer }}</span><svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+</div>
+<a sc-camel-on-click="{{ toSplit }}" href="SplitEqually.dc.html" style="box-sizing: border-box; min-height: 60px; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; "><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--action)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><div style="flex: 1; min-width: 0"><div style="font-size: 16px; line-height: 1.375; font-weight: 700">{{ how }}</div>
+<div style="font-size: 13px; line-height: 1.3847; color: var(--text-muted)">{{ sharers }}</div>
+</div>
+<svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m9 18 6-6-6-6"></path></svg></a>
+<div style="box-sizing: border-box; background: var(--bg); border-radius: var(--radius-card); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); "><h2 class="label" style="margin: 0">What will change in {{ place }}</h2>
+<sc-if value="{{ newShare }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: var(--space-2); min-height: 28px"><span style="flex: 1; font-size: 14px">Each share</span><span class="num" style="font-size: 14px; color: var(--text-muted)">{{ eachWas }}</span><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><b class="num" style="font-size: 14px">{{ eachNow }}</b></div></sc-if>
+<sc-if value="{{ newCat }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: var(--space-2); min-height: 28px"><span style="flex: 1; font-size: 14px">Category</span><span style="font-size: 14px; color: var(--text-muted)">{{ catWas }}</span><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><b style="font-size: 14px; color: var(--text)">{{ catName }}</b></div></sc-if>
+<sc-if value="{{ changed }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: var(--space-2); min-height: 28px"><span style="flex: 1; font-size: 14px">Paid by</span><span style="font-size: 14px; color: var(--text-muted)">{{ payerWas }}</span><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><b style="font-size: 14px; color: var(--text)">{{ payer }}</b></div></sc-if>
+<sc-if value="{{ newBal }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: var(--space-2); min-height: 28px"><span style="flex: 1; font-size: 14px">{{ balName }}</span><span class="num" style="font-size: 14px; color: var(--text-muted)">{{ balWas }}</span><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><b class="num" style="font-size: 14px; color: {{ balInk }}">{{ balNow }}</b></div></sc-if><sc-if value="{{ same }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Nothing yet. Change something above to see the difference.</p></sc-if>
+</div>
+<sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); text-wrap: pretty; ">Friends will see this edit in the group’s activity.</p></sc-if><div role="alert" style="display: contents"><sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}"><p id="ebad" style="margin: 0; display: flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 1.4286; font-weight: 600; color: var(--owe)"><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><span>{{ wrongText }}</span></p></sc-if></div>
+</main>
+<footer style="flex: none; padding: var(--space-3) var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-2)"><sc-if value="{{ fine }}" hint-placeholder-val="{{ true }}"><a sc-camel-on-click="{{ save }}" href="ExpenseDetails.dc.html" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--action); color: var(--surface); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Save changes</span></a></sc-if><sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ tell }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--action); color: var(--surface); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Save changes</span></button></sc-if>
+</footer></div>
+
+<sc-if value="{{ paying }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-modal="true" aria-label="Who paid?" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><h2 class="h2" style="margin: 0; text-wrap: balance">Who paid?</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)"><sc-for list="{{ payers }}" as="p" hint-placeholder-count="4"><button type="button" sc-camel-on-click="{{ p.pick }}" aria-pressed="{{ p.on }}" style="box-sizing: border-box; width: 100%; min-height: 60px; padding: var(--space-2) var(--space-3); border: 1.5px solid {{ p.edge }}; border-radius: var(--radius-card); background: {{ p.fill }}; color: var(--text); display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-sans); font-size: 16px; font-weight: 700; text-align: left"><img src="{{ p.face }}" alt="" style="flex: none; display: block; box-sizing: border-box; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; "><span style="flex: 1">{{ p.name }}</span><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--action)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-for></div>
+<button data-close="" type="button" sc-camel-on-click="{{ shutPay }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--action); border: 1.5px solid transparent; font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Cancel</span></button></section>
+</sc-if>
+<sc-if value="{{ cal }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-modal="true" aria-label="When was it?" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><h2 class="h2" style="margin: 0; text-wrap: balance">When was it?</h2>
+<div style="display: flex; gap: var(--space-2)"><button type="button" sc-camel-on-click="{{ today }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch-min); padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--surface); color: var(--action); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 14px; line-height: 1.4286; font-weight: 700; text-decoration: none; "><span>Today</span></button><button type="button" sc-camel-on-click="{{ yesterday }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch-min); padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--surface); color: var(--action); border: 1.5px solid var(--action); font-family: var(--font-sans); font-size: 14px; line-height: 1.4286; font-weight: 700; text-decoration: none; "><span>Yesterday</span></button></div><div style="display: flex; align-items: center"><button type="button" aria-label="Month before" sc-camel-on-click="{{ back }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m15 18-6-6 6-6"></path></svg></button><span aria-live="polite" style="flex: 1; text-align: center; font-size: 16px; line-height: 1.5; font-weight: 700">{{ monthName }}</span><button type="button" aria-label="Month after" sc-camel-on-click="{{ next }}" disabled="{{ last }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: var(--radius-pill); background: none; color: {{ nextInk }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><path d="m9 18 6-6-6-6"></path></svg></button></div><div><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); font-size: 13px; line-height: 1.8462; font-weight: 600; color: var(--text-muted); text-align: center"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div style="min-height: 264px; display: grid; align-content: start; grid-template-columns: repeat(7, minmax(0, 1fr))"><sc-for list="{{ days }}" as="d" hint-placeholder-count="31"><sc-if value="{{ d.gap }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"></span></sc-if><sc-if value="{{ d.day }}" hint-placeholder-val="{{ true }}"><button type="button" class="num" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}" aria-current="{{ d.now }}" disabled="{{ d.late }}" sc-camel-on-click="{{ d.pick }}" style="position: relative; justify-self: center; width: 44px; height: 44px; box-sizing: border-box; padding: 0; border: 1.5px solid {{ d.line }}; border-radius: 50%; background: {{ d.bg }}; color: {{ d.ink }}; opacity: {{ d.fade }}; font-family: var(--font-sans); font-size: 16px; font-weight: {{ d.weight }}">{{ d.n }}<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: {{ d.dot }}"></span></button></sc-if></sc-for></div></div><button data-close="" type="button" sc-camel-on-click="{{ shutCal }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: none; color: var(--action); border: 1.5px solid transparent; font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; "><span>Cancel</span></button></section>
+
+</sc-if>
+<sc-if value="{{ owning }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-modal="true" aria-label="Add your own category" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><h2 class="h2" style="margin: 0; text-wrap: balance">Add your own category</h2>
+<div style="display: flex; flex-direction: column; gap: var(--space-1)"><label for="own" class="label">Name</label><input id="own" type="text" value="{{ own }}" sc-camel-on-change="{{ setOwn }}" sc-camel-on-key-down="{{ ownKey }}" maxlength="14" autocomplete="off" placeholder="Medicine, gifts, gym" aria-invalid="{{ ownBad }}" aria-describedby="{{ ownNote }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3); border: 1px solid {{ ownLine }}; border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px">
+<div role="alert" style="display: contents"><sc-if value="{{ noName }}" hint-placeholder-val="{{ false }}"><p id="ownm" style="margin: 0; display: flex; align-items: center; gap: var(--space-1); font-size: 13px; line-height: 1.3847; color: var(--owe)"><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><span>Give it a name, such as Medicine.</span></p></sc-if></div></div>
+<fieldset aria-describedby="{{ picNote }}" style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column"><legend class="label" style="padding: 0 0 var(--space-1)">Picture</legend><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--space-2)"><sc-for list="{{ pics }}" as="q" hint-placeholder-count="12"><button type="button" aria-label="{{ q.name }}" aria-pressed="{{ q.on }}" data-pic="{{ q.first }}" disabled="{{ q.used }}" sc-camel-on-click="{{ q.tap }}" style="height: 52px; padding: 0; border: 1.5px solid {{ q.line }}; border-radius: var(--radius-input); background: {{ q.bg }}; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="font-family: var(--font-sans); font-size: 24px; line-height: 1.25; opacity: {{ q.fade }}">{{ q.mark }}</span></button></sc-for><button type="button" aria-haspopup="dialog" aria-label="More pictures" sc-camel-on-click="{{ openMore }}" style="height: 52px; padding: 0; border: 1.5px solid var(--border); border-radius: var(--radius-input); background: var(--surface); color: var(--action); font-family: var(--font-sans); font-size: 14px; font-weight: 700">More</button></div>
+<div role="alert" style="display: contents"><sc-if value="{{ noPic }}" hint-placeholder-val="{{ false }}"><p id="picm" style="margin: var(--space-1) 0 0; display: flex; align-items: center; gap: var(--space-1); font-size: 13px; line-height: 1.3847; color: var(--owe)"><svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; "><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><span>Pick a picture so friends can spot it.</span></p></sc-if></div></fieldset>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">Everyone in {{ ownGroup }} can use it.</p>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)"><button type="button" sc-camel-on-click="{{ saveOwn }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; background: var(--action); color: var(--surface); border: 1.5px solid var(--action)"><span>Add category</span></button><button data-close="" type="button" sc-camel-on-click="{{ shutOwn }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; background: none; color: var(--action); border: 1.5px solid transparent"><span>Cancel</span></button></div></section>
+</sc-if>
+<sc-if value="{{ more }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-modal="true" aria-label="Pick a picture" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><h2 class="h2" style="margin: 0; text-wrap: balance">Pick a picture</h2>
+<div style="position: relative"><svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 14px; pointer-events: none"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input id="find" type="text" inputmode="search" aria-label="Search pictures" value="{{ find }}" sc-camel-on-change="{{ setFind }}" autocomplete="off" placeholder="Search, such as baby or gas" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-3) 0 42px; border: 1px solid var(--text-muted); border-radius: var(--radius-input); background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 16px"></div>
+<div style="box-sizing: border-box; height: clamp(180px, 42vh, 322px); margin: 0 -8px; padding: 6px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--space-4)"><sc-for list="{{ shelves }}" as="k" hint-placeholder-count="6"><section aria-label="{{ k.name }}" style="flex: none; display: flex; flex-direction: column; gap: var(--space-2)"><h3 class="label" style="margin: 0; color: var(--text-muted)">{{ k.name }}</h3><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--space-2)"><sc-for list="{{ k.pics }}" as="q" hint-placeholder-count="12"><button type="button" aria-label="{{ q.name }}" aria-pressed="{{ q.on }}" data-pic="{{ q.first }}" disabled="{{ q.used }}" sc-camel-on-click="{{ q.tap }}" style="height: 48px; padding: 0; border: 1.5px solid {{ q.line }}; border-radius: var(--radius-input); background: {{ q.bg }}; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="font-family: var(--font-sans); font-size: 24px; line-height: 1.25; opacity: {{ q.fade }}">{{ q.mark }}</span></button></sc-for></div></section></sc-for><sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.5">No picture for “{{ find }}”. Try a simpler word, such as gift or car.</p></sc-if></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted)">{{ usedNote }}</p><span role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">{{ found }}</span>
+<button data-close="" type="button" sc-camel-on-click="{{ shutMore }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; background: none; color: var(--action); border: 1.5px solid transparent"><span>Back</span></button></section>
+</sc-if>
+<sc-if value="{{ kinding }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(6, 32, 15, 0.56)"></div>
+<section role="dialog" tabindex="-1" ref="{{ sheetRef }}" sc-camel-on-key-down="{{ sheetKey }}" aria-modal="true" aria-label="What was it for?" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-3) var(--space-4) var(--space-5); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--surface); display: flex; flex-direction: column; gap: var(--space-4)"><span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--border)"></span><h2 class="h2" style="margin: 0; text-wrap: balance">What was it for?</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2)"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.on }}" sc-camel-on-click="{{ c.tap }}" style="min-height: 68px; padding: 0 var(--space-1); border-radius: var(--radius-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); font-family: var(--font-sans); font-size: 12px; line-height: 1.3334; font-weight: 600; border: 1.5px solid {{ c.line }}; background: {{ c.bg }}; color: {{ c.fg }}"><span aria-hidden="true" style="font-size: 24px; line-height: 1.25">{{ c.mark }}</span><span style="max-width: 100%; overflow-wrap: anywhere">{{ c.name }}</span></button></sc-for>
+<button type="button" aria-haspopup="dialog" sc-camel-on-click="{{ openOwn }}" style="min-height: 68px; padding: 0 var(--space-1); border-radius: var(--radius-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); font-family: var(--font-sans); font-size: 12px; line-height: 1.3334; font-weight: 600; border: 1.5px dashed var(--action); background: var(--surface); color: var(--action)"><svg aria-hidden="true" width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin: 3px 0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span>Add your own</span></button></div>
+<button data-close="" type="button" sc-camel-on-click="{{ shutKind }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 16px; line-height: 1.25; font-weight: 700; background: none; color: var(--action); border: 1.5px solid transparent"><span>Cancel</span></button></section>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 44px; pointer-events: none"><dc-import name="StatusBar" tone="{{ tone }}" hint-size="390px,44px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'Food', payer: 'You', paying: true, date: [2026, 11, 22], cal: false, month: 0 }; this.begin(); }
+  view() {
+    const s = this.state, you = s.payer === 'You';
+    // ₹2,400 split 4 ways is ₹600 each, and you owe Meera ₹300 for Electricity.
+    const v = {
+      payer: s.payer, paying: s.paying, tone: s.paying ? 'light' : 'dark', changed: !you,
+      openPay: () => this.setState({ paying: true }), shutPay: () => this.setState({ paying: false }),
+      balName: you ? 'You are owed' : 'Your balance', balWas: you ? '₹1,200' : '+₹1,200', balNow: you ? '₹1,500' : '−₹900', balInk: you ? 'var(--owed)' : 'var(--owe)',
+    };
+    ['You', 'Nikhil', 'Meera', 'Farhan'].forEach((n) => {
+      const on = s.payer === n;
+      v['is' + n] = on; v['pay' + n] = () => this.setState({ payer: n, paying: false });
+      v['line' + n] = on ? 'var(--action)' : 'var(--border)'; v['fill' + n] = on ? 'var(--tint)' : 'var(--surface)';
+    });
+    return v;
+  }
+  // Remembers which screen opened which, so Back returns to the right place.
+  page() {
+    const v = { ...this.view() };
+    ['SplitEqually'].forEach((d) => { v['via' + d] = () => { try { sessionStorage.setItem('splitmate:' + d, 'EditExpense'); } catch (e) {} }; });
+    return v;
+  }
+  // The calendar. Today is 22 Dec 2026 in this story, and later days can’t be picked.
+  dates() {
+    const s = this.state, today = new Date(2026, 11, 22), full = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const week = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const [y, m, d] = s.date, chosen = new Date(y, m, d), same = (a, b) => a.toDateString() === b.toDateString();
+    const first = new Date(2026, 11 + s.month, 1), count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const pick = (x) => () => this.setState({ date: [x.getFullYear(), x.getMonth(), x.getDate()], cal: false });
+    const days = Array.from({ length: first.getDay() }, () => ({ gap: true, day: false }));
+    for (let i = 1; i <= count; i++) {
+      const x = new Date(first.getFullYear(), first.getMonth(), i), on = same(x, chosen), late = x > today;
+      days.push({ gap: false, day: true, n: i, late, pick: pick(x), on: on ? 'true' : 'false', now: same(x, today) ? 'date' : 'false', label: week[x.getDay()] + ' ' + i + ' ' + full[x.getMonth()] + ' ' + x.getFullYear(),
+        bg: on ? 'var(--tint)' : 'transparent', line: on ? 'var(--action)' : 'transparent', ink: late ? 'var(--text-muted)' : on ? 'var(--forest)' : 'var(--text)', fade: late ? 0.55 : 1, weight: on || same(x, today) ? 700 : 500, dot: same(x, today) ? 'var(--action)' : 'transparent' });
+    }
+    return {
+      dateText: d + ' ' + full[m].slice(0, 3) + ' ' + y, cal: s.cal, days, monthName: full[first.getMonth()] + ' ' + first.getFullYear(),
+      openCal: () => this.setState({ cal: true, month: (y - 2026) * 12 + m - 11 }), shutCal: () => this.setState({ cal: false }),
+      back: () => this.setState({ month: s.month - 1 }), next: () => this.setState({ month: s.month + 1 }), last: s.month >= 0, nextInk: s.month >= 0 ? 'var(--border)' : 'var(--text)',
+      isToday: same(chosen, today), today: pick(today), yesterday: pick(new Date(2026, 11, 21)),
+    };
+  }
+  screen() {
+    const v = this.page();
+    return { ...v, ...this.dates(), tone: this.state.cal || this.state.owning || this.state.kinding ? 'light' : v.tone || 'dark' };
+  }
+  // Categories: five to start with, plus any the group has added. Skipping it is fine.
+  kinds(g, stay) {
+    const s = this.state, b = this.book(), t = this.tools(), paint = (on) => ({ on: on ? 'true' : 'false', line: on ? 'var(--action)' : 'var(--border)', bg: on ? 'var(--tint)' : 'var(--surface)', fg: on ? 'var(--forest)' : 'var(--text)' });
+    const all = [...['Food', 'Rent', 'Utilities', 'Travel', 'Fun'].map((n) => ({ name: n, mark: t.icon[n] })), ...(b.cats || []).filter((c) => c.g === g)];
+    const use = (cat) => this.setState({ cat, kinding: false, owning: false, own: '', ownPic: '', tried: false });
+    const name = (s.own || '').trim(), noName = !!s.tried && !name, noPic = !!s.tried && !s.ownPic;
+    const saveOwn = () => {
+      const same = name && all.find((c) => c.name.toLowerCase() === name.toLowerCase());
+      if (same) return use(same.name);
+      if (!name || !s.ownPic) { this.setState({ tried: true }); const el = document.querySelector(name ? '[data-pic=yes]' : '#own'); if (el) el.focus(); return; }
+      b.cats = [...(b.cats || []), { g, name, mark: s.ownPic }];
+      use(name);
+    };
+    // Every picture we offer: name, then other words that find it. Only emoji from 2019 or earlier, so older phones can show them.
+    const shelf = (name, text) => ({ name, pics: text.split('; ').map((x) => { const [mark, label, words] = x.split('|'); return { mark, name: label, words: (label + ' ' + (words || '')).toLowerCase().split(' ') }; }) });
+    const shelves = [
+      shelf('Home', '🏠|House|home rent flat; 🔑|Key|lock deposit; 🛋️|Sofa|furniture couch; 🛏️|Bed|mattress; 🚿|Shower|bath geyser; 🚰|Tap|water can; 🔥|Flame|gas cylinder cooking; 💡|Bulb|light electricity power; 📶|Signal|wifi wi-fi internet broadband; 📺|TV|television subscription; 🧹|Broom|cleaning maid mop; 🧺|Laundry|washing clothes basket; 🧼|Soap|cleaning toiletries; 🔧|Spanner|repair plumber fix; 🔨|Hammer|repair carpenter; 🌱|Plant|garden; 🗑️|Bin|rubbish garbage trash'),
+      shelf('Food and drink', '🍛|Curry|food lunch dinner; 🛒|Shopping trolley|groceries market cart; 🥦|Broccoli|vegetables veg; 🍎|Apple|fruit; 🥛|Milk|dairy; 🥚|Egg|eggs; 🍞|Bread|bakery breakfast; 🍕|Pizza|takeaway snacks; 🍔|Burger|takeaway fast; 🍜|Noodles|soup takeaway; ☕|Coffee|tea chai cafe; 🍺|Beer|drinks bar party; 🎂|Cake|birthday; 🍦|Ice cream|dessert sweet'),
+      shelf('Travel', '🚕|Taxi|cab auto travel; ✈️|Plane|flight airport trip; 🚆|Train|railway metro; 🚌|Bus|; 🛵|Scooter|bike rental; 🚗|Car|drive rental; ⛽|Fuel|petrol diesel; 🏨|Hotel|stay room; 🧳|Luggage|bag trip; 🏖️|Beach|holiday trip'),
+      shelf('Fun', '🎬|Film|movie cinema fun; 🎟️|Tickets|event concert show; 🎮|Game|gaming; 🎵|Music|song concert; 🎉|Party|celebration; 🏏|Cricket|sport turf; ⚽|Football|sport turf; 🏸|Badminton|sport court; 🏋️|Weights|gym fitness; 🏊|Swimming|pool; 🎨|Art|craft paint; 🎁|Gift|present gifts'),
+      shelf('People and pets', '👶|Baby|child kid nappy; 💊|Pill|medicine pharmacy tablets; 🏥|Hospital|doctor clinic; 💇|Haircut|salon barber hair; 👕|Shirt|clothes clothing; 👟|Shoes|trainers; 💄|Lipstick|makeup beauty; 🐶|Dog|pet pets; 🐱|Cat|pet pets; 🐟|Fish|pet aquarium'),
+      shelf('Study, work and festivals', '📚|Books|study college; ✏️|Pencil|stationery; 💻|Laptop|computer work; 📱|Phone|recharge mobile; 🖨️|Printer|print printing; 🎓|Graduation cap|fees college course; 🪔|Diya|diwali puja festival lamp; 🙏|Folded hands|puja donation temple'),
+    ];
+    const every = shelves.flatMap((k) => k.pics), find = (s.find || '').trim().toLowerCase(), used = {};
+    all.forEach((c) => { used[c.mark] = c.name; });
+    const tile = (q) => ({ ...q, ...paint(q.mark === s.ownPic), used: !!used[q.mark], fade: used[q.mark] ? 0.4 : 1, name: used[q.mark] ? q.name + ', used for ' + used[q.mark] : q.name, first: 'no', tap: () => this.setState({ ownPic: q.mark, more: false, find: '' }) });
+    // Eleven to start with. A picture chosen from the full list takes the last place, so it is always in view.
+    let quick = ['🛒', '💊', '🎁', '🧹', '🧺', '🐶', '☕', '🏋️', '📚', '🌱', '🔧'];
+    if (s.ownPic && !quick.includes(s.ownPic)) quick = [...quick.slice(0, 10), s.ownPic];
+    const pics = quick.map((m) => tile(every.find((q) => q.mark === m))), free = pics.find((q) => !q.used);
+    if (free) free.first = 'yes';
+    const hits = every.filter((q) => find.split(/\s+/).every((w) => q.words.some((x) => x.startsWith(w))));
+    const shown = find ? (hits.length ? [{ name: hits.length === 1 ? '1 picture' : hits.length + ' pictures', pics: hits }] : []) : shelves;
+    return {
+      cats: all.map((c) => ({ name: c.name, mark: c.mark, ...paint(c.name === s.cat), tap: () => use(stay || c.name !== s.cat ? c.name : '') })),
+      kinding: !!s.kinding, openKind: () => this.setState({ kinding: true }), shutKind: () => this.setState({ kinding: false }),
+      owning: !!s.owning && !s.more, openOwn: () => this.setState({ owning: true, kinding: false }), shutOwn: () => this.setState({ owning: false, kinding: !!stay, own: '', ownPic: '', tried: false, more: false, find: '' }),
+      own: s.own || '', setOwn: (e) => this.setState({ own: e.target.value }), ownKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); saveOwn(); } }, saveOwn, ownGroup: t.groups[g].name,
+      noName, noPic, ownBad: noName ? 'true' : 'false', ownNote: noName ? 'ownm' : null, picNote: noPic ? 'picm' : null, ownLine: noName ? 'var(--owe)' : 'var(--text-muted)',
+      pics, more: !!s.owning && !!s.more, openMore: () => this.setState({ more: true, find: '' }), shutMore: () => this.setState({ more: false, find: '' }), find: s.find || '', setFind: (e) => this.setState({ find: e.target.value }),
+      shelves: shown.map((k) => ({ name: k.name, pics: k.pics.map(tile) })), none: !!find && !hits.length, found: !find ? '' : hits.length === 1 ? '1 picture' : hits.length + ' pictures', usedNote: 'Faded pictures are already used in ' + t.groups[g].name + '.',
+    };
+  }
+  // Sheets: focus moves in, Escape closes, and focus goes back to what opened the sheet.
+  sheetRef = (el) => {
+    clearTimeout(this.handBack);
+    this.box = el;
+    if (el) {
+      if (!this.ready) return;
+      if (!this.opener) this.opener = document.activeElement;
+      el.focus({ preventScroll: true });
+    } else if (this.opener) {
+      this.handBack = setTimeout(() => {
+        const to = this.opener.isConnected && this.opener !== document.body ? this.opener : document.querySelector('[data-undo]');
+        this.opener = null;
+        if (to) to.focus();
+      }, 0);
+    }
+  };
+  sheetKey = (e) => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault(); e.stopPropagation();
+    const close = e.currentTarget.querySelector('[data-close]');
+    if (close) close.click();
+  };
+  componentDidMount() {
+    this.ready = true;
+    // A screen that opens with its sheet up takes focus too, but only while the prototype is playing.
+    let tries = 0;
+    const wait = setInterval(() => {
+      const playing = document.documentElement.hasAttribute('data-keeps-drags') && !document.body.hasAttribute('data-dc-editor-on');
+      if (this.box && playing) this.box.focus({ preventScroll: true });
+      if (!this.box || playing || ++tries > 20) clearInterval(wait);
+    }, 100);
+  }
+  drawn() {
+    const v = this.screen();
+    return { ...v, sheetRef: this.sheetRef, sheetKey: this.sheetKey, behind: this.state.owning || this.state.kinding || this.state.cal || this.state.paying ? 'true' : null };
+  }
+  // Links pass the prototype's memory on, so a change on one screen shows on the next. A fresh Play starts clean.
+  near() { try { return Date.now() - Number(sessionStorage.getItem('splitmate:go')) < 4000; } catch (e) { return false; } }
+  follows = this.near();
+  pass = (e) => {
+    if (!(e.target.closest && e.target.closest('a[href]'))) return;
+    try {
+      sessionStorage.setItem('splitmate:book', JSON.stringify(this.book()));
+      sessionStorage.setItem('splitmate:go', String(Date.now()));
+    } catch (x) {}
+  };
+  // What has been added, changed and paid. Every total on every screen is worked out from this.
+  book() {
+    if (this.kept) return this.kept;
+    let b = null;
+    if (this.follows) { try { b = JSON.parse(sessionStorage.getItem('splitmate:book')); } catch (e) {} }
+    if (!b) {
+      const four = (x) => ({ You: x, Nikhil: x, Meera: x, Farhan: x });
+      b = {
+        ex: [
+          { id: 'groceries', title: 'Groceries', cat: 'Food', amt: 2000, by: 'You', group: 'Flat', split: 'Equally', shares: four(500), date: [2026, 11, 22] },
+          { id: 'electricity', title: 'Electricity', cat: 'Utilities', amt: 1200, by: 'Meera', group: 'Flat', split: 'Equally', shares: four(300), date: [2026, 11, 18], fixed: true },
+          { id: 'cab', title: 'Airport cab', cat: 'Travel', amt: 1950, by: 'Isha', group: 'Goa', split: 'Equally', shares: { You: 650, Isha: 650, Kabir: 650 }, date: [2026, 11, 14], fixed: true },
+          { id: 'film', title: 'Film tickets', cat: 'Fun', amt: 1500, by: 'You', group: 'Movie', split: 'Equally', shares: { You: 300, Meera: 300, Rohan: 300, Tara: 300, Dev: 300 }, date: [2026, 10, 24], fixed: true },
+        ],
+        paid: ['Meera', 'Rohan', 'Tara', 'Dev'].map((p) => ({ from: p, to: 'You', amt: 300, group: 'Movie', how: 'UPI', old: true })),
+        says: 'open', open: 'groceries', log: [],
+      };
+      if (!this.follows && this.sample) this.sample(b);
+    }
+    this.kept = b;
+    return b;
+  }
+  tools() {
+    if (this.kit) return this.kit;
+    const b = this.book();
+    const groups = { Flat: { name: 'Flat 4B', who: ['You', 'Nikhil', 'Meera', 'Farhan'] }, Goa: { name: 'Goa trip', who: ['You', 'Isha', 'Kabir'] }, Movie: { name: 'Movie nights', who: ['You', 'Meera', 'Rohan', 'Tara', 'Dev'] } };
+    const face = {'You': '/_blob/e2f470efa3df96c75e990c0914a6a22f', 'Nikhil': '/_blob/e7f6d1899dff2e128e49286d46585425', 'Meera': '/_blob/9733d8859b5bc41075c9b98ff71ab373', 'Farhan': '/_blob/1df2b727b25201e1e88284e41796921a', 'Isha': '/_blob/ae6fc685815bf8f0a658a502917ee2f6', 'Kabir': '/_blob/9a1af3298973a34d2a262006f6500e56', 'Rohan': '/_blob/52cc093e6e5d18f4ecfe80e73f60bcb0', 'Tara': '/_blob/9ebc4428933922497b5bf2e6607d7a14', 'Dev': '/_blob/c4ed61236a9df466a6d82c9e87065fad'};
+    const icon = { Food: '🍛', Rent: '🏠', Utilities: '💡', Travel: '🚕', Fun: '🎬', Other: '🧾' };
+    // A group can add its own categories. A skipped category shows as Other.
+    const pic = (x) => { const c = (b.cats || []).find((q) => q.g === x.group && q.name === x.cat); return c ? c.mark : icon[x.cat] || icon.Other; };
+    const r2 = (x) => Math.round(x * 100) / 100;
+    const dig = (x) => Math.abs(r2(x)).toLocaleString('en-IN', { minimumFractionDigits: r2(x) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const inr = (x) => '₹' + dig(x), sign = (x) => (r2(x) > 0 ? '+' : r2(x) < 0 ? '−' : ''), sg = (x) => sign(x) + inr(x);
+    const ink = (x) => (r2(x) > 0 ? 'var(--owed)' : r2(x) < 0 ? 'var(--owe)' : 'var(--settled)');
+    const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+    const day = (d) => d[2] + '\u00a0' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d[1]];
+    const num = (x) => { const n = parseFloat(String(x).replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : r2(n); };
+    const equal = (amt, who) => { const c = Math.round(amt * 100), n = who.length, low = Math.floor(c / n), o = {}; who.forEach((p, i) => { o[p] = (low + (i < c - low * n ? 1 : 0)) / 100; }); return o; };
+    const scale = (amt, w) => { const all = Object.values(w).reduce((a, x) => a + x, 0) || 1, ps = Object.keys(w), o = {}; let left = r2(amt); ps.forEach((p, i) => { o[p] = i < ps.length - 1 ? r2(amt * w[p] / all) : left; left = r2(left - o[p]); }); return o; };
+    const net = (g) => {
+      const n = {}; groups[g].who.forEach((p) => { n[p] = 0; });
+      b.ex.filter((x) => x.group === g).forEach((x) => { n[x.by] += x.amt; Object.keys(x.shares).forEach((p) => { n[p] -= x.shares[p]; }); });
+      b.paid.filter((x) => x.group === g).forEach((x) => { n[x.from] += x.amt; n[x.to] -= x.amt; });
+      Object.keys(n).forEach((p) => { n[p] = r2(n[p]); });
+      return n;
+    };
+    // Who pays whom, with as few payments as possible.
+    const pairs = (g) => {
+      const n = net(g), up = [], down = [], out = [];
+      groups[g].who.forEach((p) => { if (n[p] > 0) up.push({ p, x: n[p] }); if (n[p] < 0) down.push({ p, x: -n[p] }); });
+      let i = 0, j = 0;
+      while (i < down.length && j < up.length) {
+        const amt = r2(Math.min(down[i].x, up[j].x));
+        if (amt > 0) out.push({ from: down[i].p, to: up[j].p, amt, group: g });
+        down[i].x = r2(down[i].x - amt); up[j].x = r2(up[j].x - amt);
+        if (down[i].x <= 0) i++;
+        if (up[j].x <= 0) j++;
+      }
+      return out;
+    };
+    const owes = (p) => { const f = p && pairs(p.group).find((x) => x.from === p.from && x.to === p.to); return f ? f.amt : 0; };
+    const waits = (g) => b.paid.filter((x) => x.group === g && x.wait), wait = (g) => r2(waits(g).reduce((a, x) => a + x.amt, 0));
+    const stand = (g) => { const x = net(g).You, w = wait(g); return { x, w, word: x > 0 ? 'You are owed' : x < 0 ? 'You owe' : w ? 'Waiting' : 'Settled', ink: x === 0 && w ? 'var(--pending)' : ink(x) }; };
+    const pole = (x) => ({ sign: sign(x), num: dig(x), word: x > 0 ? 'You are owed' : x < 0 ? 'You owe' : 'All settled', ink: ink(x) });
+    const mine = (x) => r2((x.by === 'You' ? x.amt : 0) - (x.shares.You || 0));
+    const payer = (x) => (x.by === 'You' ? 'you' : x.by) + ' paid ' + inr(x.amt);
+    const own = (g) => b.ex.filter((x) => !x.fixed && (!g || x.group === g));
+    const row = (x, sub) => ({ id: x.id, icon: pic(x), title: x.title, sub, num: sg(mine(x)), ink: ink(mine(x)), line: '1px solid var(--border)', open: () => { b.open = x.id; } });
+    const lands = (g) => ({ toFlat: g === 'Flat', toGoa: g === 'Goa' && !(wait('Goa') > 0), toWait: g === 'Goa' && wait('Goa') > 0, toMovie: g === 'Movie' });
+    const mark = (g, fn) => { const was = net(g).You; fn(); b.last = { ...(b.last || {}), g, was, now: net(g).You }; };
+    const note = (g, who, title, sub, f, extra) => b.log.unshift({ g, face: face[who], title, sub, f, at: 'Just now', ...(extra || {}) });
+    const addDraft = () => {
+      const d = b.draft; if (!d) return;
+      if (d.first) { b.ex = b.ex.filter((x) => x.group !== 'Flat'); b.says = 'none'; b.first = true; }
+      const x = { id: 'x' + Date.now(), title: d.title, cat: d.cat || 'Other', amt: d.amt, by: d.by, group: d.group, split: d.split, shares: d.shares, date: d.date, fresh: true };
+      b.last = null; mark(d.group, () => { b.ex.unshift(x); }); b.last.id = x.id; b.open = x.id;
+      note(d.group, 'You', 'You added ' + x.title, inr(x.amt) + ' in ' + groups[d.group].name, 'exp');
+      b.draft = null; b.keepDraft = false;
+    };
+    const payOut = (amt, how, date) => {
+      const p = b.pay; b.last = null;
+      mark(p.group, () => { b.paid.unshift({ from: 'You', to: p.to, amt, how, date: date || [2026, 11, 22], group: p.group, wait: true }); });
+      Object.assign(b.last, { to: p.to, amt, how }); note(p.group, 'You', 'You paid ' + p.to + ' ' + inr(amt), 'Waiting for ' + p.to + ' to check it arrived', 'pay');
+      b.pay = { from: 'You', to: p.to, group: p.group };
+    };
+    this.kit = { b, groups, face, icon, pic, r2, dig, inr, sg, sign, ink, list, day, num, equal, scale, net, pairs, owes, waits, wait, stand, pole, mine, payer, own, row, lands, mark, note, addDraft, payOut };
+    return this.kit;
+  }
+  begin() {
+    const b = this.book(), t = this.tools();
+    Object.assign(this.state, { amt: '₹2,400', title: 'Groceries' });
+    if (!this.follows) return;
+    const x = b.ex.find((e) => e.id === b.open) || t.own()[0], e = b.keepEdit && b.edit ? b.edit : { ...x };
+    b.edit = e; b.keepEdit = false;
+    Object.assign(this.state, { amt: t.inr(e.amt), title: e.title, cat: e.cat, payer: e.by, date: e.date });
+  }
+  told(v) {
+    const t = this.tools(), b = t.b;
+    const s = this.state, x = b.ex.find((e) => e.id === (b.edit ? b.edit.id : b.open)) || t.own()[0], e = b.edit || x, amt = t.num(s.amt), who = Object.keys(e.shares);
+    // Custom amounts only fit the old total, so a new total goes back to an equal split.
+    const fits = (a) => Math.abs(Object.values(a).reduce((p, q) => p + q, 0) - amt) < 0.005;
+    const split = e.split === 'Amounts' && !fits(e.shares) ? 'Equally' : e.split, shares = split === 'Equally' ? t.equal(amt, who) : fits(e.shares) ? e.shares : t.scale(amt, e.shares);
+    const was = t.net(x.group).You, keep = b.ex; b.ex = keep.map((q) => (q === x ? { ...x, amt, by: s.payer, shares } : q)); const now = t.net(x.group).You; b.ex = keep;
+    const flat = split === 'Equally' && x.split === 'Equally', a = t.r2(x.amt / Object.keys(x.shares).length), z = t.r2(amt / who.length), swap = was > 0 && now > 0;
+    const newShare = flat && a !== z, changed = s.payer !== x.by, newBal = was !== now, noAmt = amt <= 0, noTitle = !s.title.trim();
+    const draft = () => ({ ...x, ...e, amt, title: s.title.trim(), by: s.payer, cat: s.cat || 'Other', date: s.date, split, shares }), newCat = (s.cat || 'Other') !== x.cat;
+    return {
+      amt: s.amt, setAmt: (q) => { const d = q.target.value.replace(/[^0-9.]/g, ''); this.setState({ amt: '₹' + (d.includes('.') ? d : d ? Number(d).toLocaleString('en-IN') : '') }); }, title: s.title, setTitle: (q) => this.setState({ title: q.target.value }), oldTitle: x.title,
+      place: t.groups[x.group].name, sharers: t.list(who), how: split === 'Equally' ? 'Split equally' : split === 'Percent' ? 'Split by percent' : 'Split by amounts',
+      newShare, eachWas: t.inr(a), eachNow: t.inr(z), changed, payerWas: x.by, newBal, same: !newShare && !changed && !newBal && !newCat, newCat, catWas: x.cat, catName: s.cat || 'Other', catMark: t.pic({ cat: s.cat, group: x.group }), ...this.kinds(x.group, true),
+      balName: swap ? 'You are owed' : was < 0 && now < 0 ? 'You owe' : 'Your balance', balWas: swap || (was < 0 && now < 0) ? t.inr(was) : t.sg(was), balNow: swap || (was < 0 && now < 0) ? t.inr(now) : t.sg(now), balInk: t.ink(now),
+      fine: !noAmt && !noTitle, wrong: noAmt || noTitle, wrongText: noAmt ? 'Enter an amount above ₹0.' : 'Add a title so friends know what this was.', badAmt: noAmt ? 'true' : 'false', badTitle: noTitle ? 'true' : 'false', badNote: noAmt || noTitle ? 'ebad' : null, tell: () => this.setState({}),
+      payers: t.groups[x.group].who.map((p) => ({ name: p, face: t.face[p], on: p === s.payer, edge: p === s.payer ? 'var(--action)' : 'var(--border)', fill: p === s.payer ? 'var(--tint)' : 'var(--surface)', pick: () => this.setState({ payer: p, paying: false }) })),
+      toSplit: () => { b.edit = draft(); if (v.viaSplitEqually) v.viaSplitEqually(); },
+      save: () => {
+        const d = draft(), said = []; if (d.amt !== x.amt) said.push(t.inr(x.amt) + ' is now ' + t.inr(d.amt)); if (d.by !== x.by) said.push((d.by === 'You' ? 'you' : d.by) + ' paid, not ' + (x.by === 'You' ? 'you' : x.by)); if (d.title !== x.title) said.push('it was ' + x.title); if (d.cat !== x.cat) said.push(d.cat + ', not ' + x.cat); if (JSON.stringify(d.shares) !== JSON.stringify(x.shares) && d.amt === x.amt) said.push('the split changed');
+        t.mark(x.group, () => { Object.assign(x, d, { edited: true }); }); b.edit = null; b.open = x.id;
+        const line = said.join(', ') || 'Small changes'; t.note(x.group, 'You', 'You edited ' + x.title, line[0].toUpperCase() + line.slice(1), 'edit');
+      },
+    };
+  }
+  renderVals() { const v = this.drawn(); return { ...v, ...this.told(v), pass: this.pass }; }
+}
+</script>
+
+
+</body></html>
