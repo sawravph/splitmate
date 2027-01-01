@@ -164,13 +164,17 @@ export function Note({ icon, tone, children, role }: { icon?: IconName; tone: 'g
 /* ---------- Sheet ---------- */
 
 /** Opens over a screen. Focus moves in, Escape or the shade closes it, and focus goes back afterwards. */
+/** What opened the sheet. A second step keeps the button that opened the first one. */
+let openedBy: HTMLElement | null = null;
+const findOpener = () => { const at = document.activeElement as HTMLElement | null; if (!at?.closest('.sheet')) openedBy = at; return openedBy; };
 export function Sheet({ label, title, onClose, children, gap = 'var(--s4)', alert }: { label?: string; title?: ReactNode; onClose: () => void; children: ReactNode; gap?: string; alert?: boolean }) {
   const box = useRef<HTMLElement>(null);
+  // Noted while drawing: once the screen behind is inert, the browser may clear the focus at any moment.
+  const [opener] = useState(findOpener);
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
     box.current?.focus({ preventScroll: true });
     return () => { setTimeout(() => { const to = opener?.isConnected && opener !== document.body ? opener : document.querySelector<HTMLElement>('[data-undo]'); to?.focus(); }); };
-  }, []);
+  }, [opener]);
   const key = (e: KeyboardEvent) => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); }
     if (e.key === 'Tab' && box.current) {

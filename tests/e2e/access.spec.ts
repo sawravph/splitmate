@@ -75,11 +75,13 @@ test('sheets: checked, closed with Escape, focus goes back', async ({ page }) =>
   await logIn(page); const bad: string[] = [];
   const sheets: [string, string | RegExp][] = [['/g/flat/invite', 'Share'], ['/g/flat/members', /Options for Nikhil/], ['/g/flat/members', /Leave group/], ['/g/goa/members', /Leave group/], ['/add?group=flat', 'Add your own'], ['/expense/groceries', 'Delete expense'], ['/profile', 'Log out']];
   for (const [at, name] of sheets) {
-    await page.goto('/#' + at); const b = btn(page, name).first(); if (name === 'Log out') continue; await b.focus(); await page.keyboard.press('Enter'); const d = page.getByRole('dialog'); await expect(d, at).toBeVisible();
+    await page.goto('/#' + at); if (at.startsWith('/g/')) await page.locator('header').getByText(at.includes('goa') ? 'Goa trip' : 'Flat 4B').waitFor(); const b = btn(page, name).first(); if (name === 'Log out') continue; await b.focus(); await page.keyboard.press('Enter'); const d = page.getByRole('dialog'); await expect(d, at).toBeVisible();
     bad.push(...await axe(page, at + ' sheet'), ...await layout(page, at + ' sheet', true));
     for (let i = 0; i < 12; i++) await page.keyboard.press('Tab'); if (!await d.evaluate((x) => x.contains(document.activeElement))) bad.push(at + ' focus left the sheet');
-    await page.keyboard.press('Escape'); await expect(d, at).toHaveCount(0); if (!await b.evaluate((x) => x === document.activeElement)) bad.push(`${at} focus did not return to ${name}`);
+    await page.keyboard.press('Escape'); await expect(d, at).toHaveCount(0); await expect(b, `${at} focus returns to ${name}`).toBeFocused();
   }
+  await page.goto('/#/g/goa/members'); const leave = btn(page, /Leave group/); await page.locator('header').getByText('Goa trip').waitFor(); await leave.focus(); await page.keyboard.press('Enter'); await btn(page, 'Leave with ₹650 open').focus(); await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Leave with ₹650 still open?' })).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0); await expect(leave, 'focus returns after the second step').toBeFocused();
   await demo(page); bad.push(...await axe(page, 'demo panel')); await page.keyboard.press('Escape'); await expect(page.getByRole('heading', { name: 'Demo panel' })).toHaveCount(0);
   expect(bad, bad.join('\n')).toEqual([]);
 });
